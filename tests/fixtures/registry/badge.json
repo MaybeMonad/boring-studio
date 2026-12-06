@@ -1,0 +1,4 @@
+{
+  "name": "badge",
+  "files": [{ "path": "components/ui/badge.tsx", "content": "export const badge = 'Ready';\n" }]
+}

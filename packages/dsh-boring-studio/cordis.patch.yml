@@ -1,0 +1,6 @@
+- insert:
+    - id: boring-studio
+      name: '@boring-ui/dsh-boring-studio'
+      config:
+        defaultPreset: boring-ui
+        injectPrompt: true

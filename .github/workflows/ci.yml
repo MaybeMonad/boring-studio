@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Syntax check all JS/MJS files
+        run: |
+          for f in tools/*.mjs packages/dsh-boring-studio/*.js tests/*.mjs tests/fixtures/*.mjs; do
+            node --check "$f"
+          done
+      - name: Verify SKILL.md context budget
+        run: |
+          bytes=$(wc -c < skills/boring-studio/SKILL.md)
+          echo "skills/boring-studio/SKILL.md: ${bytes} bytes"
+          test "$bytes" -lt 12288
+      - name: Self audit
+        run: npm run audit:self
+      - name: Run test suite
+        run: npm test

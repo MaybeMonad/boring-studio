@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FOLIO SYSTEM · 博物馆策展级设计系统（W14 Archival × BoringUI · Boring Studio）</title>
+<style>
+  :root {
+    --canvas: #f7f7f5;
+    --surface-1: #ffffff;
+    --surface-2: #eeeeec;
+    --ink: #141413;
+    --muted: #666661;
+    --mark: #c8432e;
+    --hairline: rgba(20, 20, 19, 0.10);
+    --hairline-strong: rgba(20, 20, 19, 0.20);
+    --r-ctrl: 20px;
+    --r-card: 24px;
+    --r-nested: 16px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+  [data-theme="dark"] {
+    --canvas: #171717;
+    --surface-1: #212121;
+    --surface-2: #2c2c2c;
+    --ink: #f3f3f1;
+    --muted: #9e9e98;
+    --hairline: rgba(255, 255, 255, 0.09);
+    --hairline-strong: rgba(255, 255, 255, 0.18);
+  }
+  [data-shape="rounded"] {
+    --r-ctrl: 8px;
+    --r-card: 12px;
+    --r-nested: 8px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background 140ms ease, color 140ms ease;
+  }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-inner {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .idx-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--mark); }
+  .pill-btn {
+    height: 34px;
+    padding: 0 16px;
+    border-radius: var(--r-ctrl);
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface-1);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill-btn:hover { background: var(--surface-2); }
+  .pill-btn.solid {
+    background: var(--ink);
+    color: var(--canvas);
+    border-color: var(--ink);
+  }
+
+  /* HERO: Swiss Asymmetric Catalogue Grid */
+  .hero {
+    padding: 64px 0 56px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .swiss-grid {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 40px;
+  }
+  .catalog-col {
+    border-right: 1px solid var(--hairline);
+    padding-right: 24px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .catalog-col strong { color: var(--mark); }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(34px, 5.2vw, 68px);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  .hero p {
+    margin: 20px 0 28px;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 54ch;
+  }
+
+  /* Live BoringUI ShapeProvider & Theme Playground */
+  .section { padding: 64px 0; border-bottom: 1px solid var(--hairline); }
+  .playground {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-card);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    transition: border-radius 140ms ease;
+  }
+  .pg-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .seg {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--r-ctrl);
+    background: var(--surface-2);
+  }
+  .seg button {
+    height: 28px;
+    padding: 0 14px;
+    border-radius: calc(var(--r-ctrl) - 2px);
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--surface-1);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+
+  .specimen-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .specimen {
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-nested);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .spec-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .demo-input {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: var(--r-ctrl);
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface-1);
+    color: var(--ink);
+    font-size: 13px;
+    outline: none;
+  }
+  .demo-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--surface-2);
+  }
+  .badge i { width: 6px; height: 6px; border-radius: 999px; background: var(--mark); display: inline-block; }
+
+  footer.closing {
+    padding: 44px 0 38px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer.closing a { color: var(--ink); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 18px; }
+    .swiss-grid, .specimen-grid { grid-template-columns: 1fr; }
+    .catalog-col { border-right: 0; border-bottom: 1px solid var(--hairline); padding: 0 0 16px; flex-direction: row; flex-wrap: wrap; }
+  }
+  @media (max-width: 480px) {
+    .demo-input { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./gallery.html"><span class="idx-dot" aria-hidden="true"></span>FOLIO SYSTEM</a>
+      <div style="display:flex;gap:8px;">
+        <a class="pill-btn" href="./gallery.html">← 图鉴</a>
+        <a class="pill-btn solid" href="#playground">令牌演练台</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap swiss-grid">
+      <div class="catalog-col">
+        <div><strong>FIG. 14</strong> · ARCHIVAL</div>
+        <div>REGISTRY · 112 ITEMS</div>
+        <div>SHAPE · PILL / ROUNDED</div>
+        <div>LICENSE · MIT OPEN</div>
+      </div>
+      <div>
+        <h1>像策展图录一样精确的开源组件体系</h1>
+        <p>
+          W14 Archival 是最贴近 BoringUI 原生哲学的视觉世界：严格中性灰表面层次、可控的 ShapeProvider 圆角档位，以及只在索引处落笔的克制朱标。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="pill-btn solid" href="#playground">切换 ShapeProvider 档位</a>
+          <a class="pill-btn" href="./w19-porcelain.html">看 W19 影青瓷 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="playground">
+    <div class="wrap">
+      <div class="playground">
+        <div class="pg-bar">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">LIVE BORINGUI SHAPE &amp; SURFACE TOKENS</div>
+            <strong id="tokenSummary" style="font-size:15px;">Shape: pill (20/24/16px) · Theme: light</strong>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <div class="seg" role="group" aria-label="圆角档位">
+              <button type="button" id="shapePill" aria-pressed="true">pill (默认)</button>
+              <button type="button" id="shapeRounded" aria-pressed="false">rounded (8px)</button>
+            </div>
+            <div class="seg" role="group" aria-label="明暗主题">
+              <button type="button" id="themeLight" aria-pressed="true">浅色</button>
+              <button type="button" id="themeDark" aria-pressed="false">深色</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-grid">
+          <div class="specimen">
+            <div class="spec-label"><span>01 / BUTTON</span><span>36px</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="pill-btn solid" type="button">主要操作</button>
+              <button class="pill-btn" type="button">次级按钮</button>
+            </div>
+          </div>
+
+          <div class="specimen">
+            <div class="spec-label"><span>02 / INPUT</span><span>FOCUS RING</span></div>
+            <input class="demo-input" type="text" value="npx boring-studio vendor button" aria-label="示例命令输入" />
+          </div>
+
+          <div class="specimen">
+            <div class="spec-label"><span>03 / BADGE</span><span>DOT VARIANT</span></div>
+            <div class="demo-badges">
+              <span class="badge"><i></i>需要复核</span>
+              <span class="badge">MIT 112 项</span>
+              <span class="badge">0 告警</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap closing">
+    <div><strong>FOLIO SYSTEM</strong> · WORLD W14 ARCHIVAL × BORINGUI</div>
+    <div><a href="./w17-fluted.html">← W17 Fluted</a> &nbsp;·&nbsp; <a href="./w19-porcelain.html">W19 Porcelain →</a></div>
+  </footer>
+
+<script>
+let shape = "pill";
+let theme = "light";
+
+function applyState() {
+  document.documentElement.dataset.shape = shape;
+  document.documentElement.dataset.theme = theme;
+  document.getElementById("shapePill").setAttribute("aria-pressed", String(shape === "pill"));
+  document.getElementById("shapeRounded").setAttribute("aria-pressed", String(shape === "rounded"));
+  document.getElementById("themeLight").setAttribute("aria-pressed", String(theme === "light"));
+  document.getElementById("themeDark").setAttribute("aria-pressed", String(theme === "dark"));
+  document.getElementById("tokenSummary").textContent =
+    `Shape: ${shape === "pill" ? "pill (20/24/16px)" : "rounded (8/12/8px)"} · Theme: ${theme}`;
+}
+
+document.getElementById("shapePill").addEventListener("click", () => { shape = "pill"; applyState(); });
+document.getElementById("shapeRounded").addEventListener("click", () => { shape = "rounded"; applyState(); });
+document.getElementById("themeLight").addEventListener("click", () => { theme = "light"; applyState(); });
+document.getElementById("themeDark").addEventListener("click", () => { theme = "dark"; applyState(); });
+</script>
+</body>
+</html>

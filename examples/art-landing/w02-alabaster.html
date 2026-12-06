@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ATELIER CORTONA · 雪花石膏与正午暖光空间预约（W02 Alabaster · Boring Studio）</title>
+<style>
+  :root {
+    --canvas: #f5f1ea;
+    --surface-1: #fbf9f5;
+    --surface-2: #ede6db;
+    --ink: #1c1917;
+    --muted: #685f56;
+    --accent: #9b5c31;
+    --hairline: rgba(28, 25, 23, 0.11);
+    --hairline-strong: rgba(28, 25, 23, 0.20);
+    --radius-control: 20px;
+    --radius-card: 24px;
+    --radius-nested: 16px;
+    --font-serif: "Fraunces", "Songti SC", "Noto Serif SC", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "PingFang SC", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 36px; }
+
+  nav.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(245, 241, 234, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-inner {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    letter-spacing: 0.02em;
+  }
+  .pill-btn {
+    height: 34px;
+    padding: 0 16px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface-1);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill-btn:hover { background: var(--surface-2); }
+  .pill-btn.ochre {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* HERO: Sunlit 38-deg Window Light & Alabaster Gallery */
+  .hero {
+    position: relative;
+    padding: 88px 0 76px;
+    border-bottom: 1px solid var(--hairline);
+    overflow: hidden;
+  }
+  .sunlight-plate {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 44px;
+    align-items: end;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(34px, 5.4vw, 70px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .hero-note {
+    background: rgba(251, 249, 245, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    padding: 24px;
+  }
+  .hero-note p { margin: 0 0 18px; color: var(--muted); }
+
+  /* Embedded BoringUI Studio Booking & Material Configurator */
+  .section { padding: 72px 0; border-bottom: 1px solid var(--hairline); }
+  .booking-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+    gap: 24px;
+  }
+  .bui-card {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    padding: 26px;
+  }
+  .slot-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .slot-btn {
+    padding: 14px 12px;
+    border-radius: var(--radius-nested);
+    border: 1px solid var(--hairline-strong);
+    background: var(--canvas);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .slot-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .slot-btn strong { display: block; font-family: var(--font-sans); font-size: 14px; margin-bottom: 4px; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+  .field label { font-size: 12px; color: var(--muted); }
+  .field input {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--hairline-strong);
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 13px;
+    outline: none;
+  }
+  .confirm-box {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: var(--radius-nested);
+    background: var(--surface-2);
+    font-size: 12px;
+    color: var(--ink);
+  }
+
+  footer.closing {
+    padding: 44px 0 38px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer.closing a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 18px; }
+    .hero-grid, .booking-grid, .slot-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .field input { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./gallery.html">ATELIER CORTONA</a>
+      <div style="display:flex;gap:8px;">
+        <a class="pill-btn" href="./gallery.html">← 图鉴</a>
+        <a class="pill-btn ochre" href="#booking">预约展厅</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <svg class="sunlight-plate" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <polygon points="560,0 1440,0 1440,440 860,600" fill="#E6DAC8" opacity="0.55"/>
+      <polygon points="780,0 1180,0 740,600 440,600" fill="#FFFFFF" opacity="0.52"/>
+      <circle cx="1180" cy="180" r="140" fill="#A66A3E" fill-opacity="0.11"/>
+    </svg>
+
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">W02 · ALABASTER · 38° NOON LIGHT · ARCHITECTURE</div>
+        <h1>光落在石膏墙上的<br/>每一寸静谧比例</h1>
+      </div>
+      <div class="hero-note">
+        <p>托斯卡纳雪花石膏暖白画布与 38° 窗格光影。下方直接按日光时段预约私人看展与材料小样邮寄。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="pill-btn ochre" href="#booking">选择日光档期</a>
+          <a class="pill-btn" href="./w01-solitude.html">对比 W01 冷调极地 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking">
+    <div class="wrap booking-grid">
+      <div class="bui-card">
+        <div class="eyebrow" style="margin:0;">01 / SELECT DAYLIGHT WINDOW</div>
+        <h2 style="margin:8px 0 0;font-family:var(--font-serif);font-weight:400;font-size:28px;">按自然光角度挑选私人看展时段</h2>
+        <div class="slot-list" id="slotBtns">
+          <button class="slot-btn" aria-pressed="true" data-slot="10:30 晨光斜射"><strong>10:30</strong>晨光 28° · 石材纹理</button>
+          <button class="slot-btn" aria-pressed="false" data-slot="13:30 正午暖影"><strong>13:30</strong>正午 38° · 窗格投影</button>
+          <button class="slot-btn" aria-pressed="false" data-slot="16:45 暮色琥珀"><strong>16:45</strong>斜阳 19° · 赭石光晕</button>
+        </div>
+      </div>
+
+      <div class="bui-card">
+        <div class="eyebrow" style="margin:0;">02 / RESERVE STUDIO VISIT</div>
+        <form id="visitForm">
+          <div class="field">
+            <label for="guestName">预约人称呼</label>
+            <input id="guestName" type="text" placeholder="例如：林先生 / 工作室名称" required />
+          </div>
+          <div class="field">
+            <label for="guestEmail">联系邮箱</label>
+            <input id="guestEmail" type="email" placeholder="studio@example.com" required />
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px;align-items:center;">
+            <button class="pill-btn ochre" type="submit">确认预约档期</button>
+          </div>
+          <div class="confirm-box" id="confirmBox">当前选择：<strong>10:30 晨光斜射</strong>（免费提供 4 块天然石膏与亚麻小样）</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap closing">
+    <div><strong>ATELIER CORTONA</strong> · WORLD W02 ALABASTER · BORING STUDIO</div>
+    <div><a href="./w19-porcelain.html">← W19 Porcelain</a> &nbsp;·&nbsp; <a href="./gallery.html">返回 20 套图鉴 →</a></div>
+  </footer>
+
+<script>
+let selectedSlot = "10:30 晨光斜射";
+const confirmBox = document.getElementById("confirmBox");
+
+document.querySelectorAll("#slotBtns .slot-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#slotBtns .slot-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    btn.setAttribute("aria-pressed", "true");
+    selectedSlot = btn.dataset.slot;
+    confirmBox.innerHTML = `当前选择：<strong>${selectedSlot}</strong>（免费提供 4 块天然石膏与亚麻小样）`;
+  });
+});
+
+document.getElementById("visitForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("guestName").value.trim() || "贵宾";
+  confirmBox.innerHTML = `已为 <strong>${name}</strong> 预留 <strong>${selectedSlot}</strong> 私人看展席位（演练模式，未外发数据）。`;
+});
+</script>
+</body>
+</html>

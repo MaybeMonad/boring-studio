@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QINGHE PRIVATE · 景德镇影青瓷私人资产托管（W19 Porcelain · Boring Studio）</title>
+<style>
+  :root {
+    --canvas: #f3f6f7;
+    --surface-1: #fbfcfd;
+    --surface-2: #e6edf0;
+    --ink: #16222e;
+    --muted: #5a6d7e;
+    --accent: #244b8a;
+    --hairline: rgba(36, 75, 138, 0.16);
+    --hairline-soft: rgba(22, 34, 46, 0.09);
+    --radius-control: 20px;
+    --radius-card: 24px;
+    --radius-nested: 16px;
+    --font-serif: "Cormorant Garamond", "Songti SC", "Noto Serif SC", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 36px; }
+
+  nav.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(243, 246, 247, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-inner {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-serif);
+    font-size: 19px;
+    letter-spacing: 0.06em;
+  }
+  .pill-btn {
+    height: 34px;
+    padding: 0 16px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--hairline);
+    background: var(--surface-1);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill-btn:hover { background: var(--surface-2); }
+  .pill-btn.cobalt {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* HERO: Generous Celadon-White Glaze + Fine Cobalt Arc */
+  .hero {
+    position: relative;
+    padding: 88px 0 76px;
+    border-bottom: 1px solid var(--hairline);
+    background: radial-gradient(circle at 78% 24%, #ffffff 0%, #f3f6f7 56%, #e7eef1 100%);
+    overflow: hidden;
+  }
+  .porcelain-arc {
+    position: absolute;
+    right: -40px;
+    top: -20px;
+    width: 620px;
+    height: 460px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(34px, 5.6vw, 72px);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+  .hero p {
+    margin: 24px 0 32px;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 50ch;
+  }
+
+  /* Embedded BoringUI Private Mandate Portfolio */
+  .section { padding: 72px 0; border-bottom: 1px solid var(--hairline); }
+  .vault-card {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .vault-top {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--hairline-soft);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .tab-bar { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .vtab {
+    height: 30px;
+    padding: 0 14px;
+    border-radius: var(--radius-control);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .vtab[aria-selected="true"] {
+    background: var(--surface-2);
+    color: var(--accent);
+    border-color: var(--hairline);
+  }
+  .holdings {
+    display: grid;
+  }
+  .holding-row {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--hairline-soft);
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) 120px 140px 110px;
+    gap: 16px;
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .holding-row:last-child { border-bottom: 0; }
+  .holding-name { font-family: var(--font-serif); font-size: 18px; }
+  .holding-sub { font-size: 12px; color: var(--muted); }
+  .num { text-align: right; font-family: var(--font-mono); font-size: 13px; }
+  .cobalt-tag {
+    display: inline-flex;
+    justify-content: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--hairline);
+    background: rgba(36, 75, 138, 0.05);
+  }
+
+  footer.closing {
+    padding: 44px 0 38px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer.closing a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 820px) {
+    .wrap { padding: 0 18px; }
+    .porcelain-arc { width: 320px; opacity: 0.45; }
+    .holding-row { grid-template-columns: 1fr auto; }
+    .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./gallery.html">QINGHE · 清和私享</a>
+      <div style="display:flex;gap:8px;">
+        <a class="pill-btn" href="./gallery.html">← 图鉴</a>
+        <a class="pill-btn cobalt" href="#mandates">托管组合</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <svg class="porcelain-arc" viewBox="0 0 620 460" aria-hidden="true">
+      <path d="M90 30 Q340 60 540 360" fill="none" stroke="#244B8A" stroke-opacity="0.34" stroke-width="1.2"/>
+      <path d="M135 22 Q370 55 570 330" fill="none" stroke="#244B8A" stroke-opacity="0.16" stroke-width="1"/>
+      <circle cx="425" cy="186" r="110" fill="none" stroke="#244B8A" stroke-opacity="0.12" stroke-dasharray="2 6"/>
+    </svg>
+    <div class="wrap hero-inner">
+      <div class="eyebrow">W19 · PORCELAIN · SERIES III PRIVATE CUSTODY</div>
+      <h1>以器物般的克制，<br/>托付跨代家族资产</h1>
+      <p>
+        不堆砌浮夸红绿行情与冗余图表。以影青瓷般清净的留白与青花细线，将长期国债、艺术典藏与跨境信托的真实净值归入一页。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="pill-btn cobalt" href="#mandates">查阅托管明细</a>
+        <a class="pill-btn" href="./w02-alabaster.html">看 W02 雪花石膏 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mandates">
+    <div class="wrap">
+      <div class="vault-card">
+        <div class="vault-top">
+          <div class="tab-bar" role="tablist" id="assetTabs">
+            <button class="vtab" role="tab" aria-selected="true" data-type="all">全部组合 (4)</button>
+            <button class="vtab" role="tab" aria-selected="false" data-type="fixed">固收与国债</button>
+            <button class="vtab" role="tab" aria-selected="false" data-type="art">艺术品典藏</button>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--muted);" id="navTotal">净值总计 · HK$ 128,400,000</span>
+        </div>
+        <div class="holdings" id="holdingsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap closing">
+    <div><strong>QINGHE PRIVATE</strong> · WORLD W19 PORCELAIN · BORING STUDIO</div>
+    <div><a href="./w14-archival.html">← W14 Archival</a> &nbsp;·&nbsp; <a href="./w02-alabaster.html">W02 Alabaster →</a></div>
+  </footer>
+
+<script>
+const HOLDINGS = [
+  { name: "瑞士主权通胀挂钩债券池", sub: "ISIN CH0184249990 · 到期 2031", type: "fixed", tag: "固收", nav: 52400000, ytd: "+4.12%" },
+  { name: "南宋龙泉与景德镇影青专项信托", sub: "日内瓦自由港恒温库 · 14 件", type: "art", tag: "典藏", nav: 34800000, ytd: "+6.80%" },
+  { name: "新加坡短期美元流动性票据", sub: "MAS T-Bill 梯形配置 · 90 天", type: "fixed", tag: "固收", nav: 26900000, ytd: "+4.85%" },
+  { name: "战后抽象与版画博物馆巡展基金", sub: "瑞士苏黎世托管 · 季度估值", type: "art", tag: "典藏", nav: 14300000, ytd: "+5.20%" }
+];
+
+let assetType = "all";
+
+function render() {
+  const rows = HOLDINGS.filter((h) => assetType === "all" || h.type === assetType);
+  const sum = rows.reduce((acc, r) => acc + r.nav, 0);
+  document.getElementById("navTotal").textContent = `筛选净值 · HK$ ${sum.toLocaleString("en-US")}`;
+  document.getElementById("holdingsList").innerHTML = rows.map((h) => `
+    <div class="holding-row">
+      <div>
+        <div class="holding-name">${h.name}</div>
+        <div class="holding-sub">${h.sub}</div>
+      </div>
+      <div class="hide-sm"><span class="cobalt-tag">${h.tag}</span></div>
+      <div class="num">HK$ ${(h.nav / 1e6).toFixed(1)}M</div>
+      <div class="num hide-sm" style="color:var(--accent);">${h.ytd}</div>
+    </div>
+  `).join("");
+}
+
+document.querySelectorAll("#assetTabs .vtab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#assetTabs .vtab").forEach((b) => b.setAttribute("aria-selected", "false"));
+    btn.setAttribute("aria-selected", "true");
+    assetType = btn.dataset.type;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>

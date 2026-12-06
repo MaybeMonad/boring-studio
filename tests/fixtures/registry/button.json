@@ -1,0 +1,9 @@
+{
+  "name": "button",
+  "registryDependencies": ["shape-context", "button-base"],
+  "dependencies": ["react"],
+  "files": [{
+    "path": "components/ui/nested/button.tsx",
+    "content": "import { shape } from '@/lib/shape-context';\nimport { useToggle } from \"@/hooks/use-toggle\";\nimport { badge } from '@/components/ui/badge';\nexport const button = [shape, useToggle, badge];\n"
+  }]
+}

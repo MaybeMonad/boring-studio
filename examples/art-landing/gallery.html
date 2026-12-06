@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Boring Studio · 20 套原创艺术官网视觉世界图鉴（W01–W20）</title>
+<style>
+  :root {
+    --canvas: #f7f7f5;
+    --surface-1: #ffffff;
+    --surface-2: #f1f1ee;
+    --surface-3: #e8e8e4;
+    --ink: #141413;
+    --muted: #666661;
+    --hairline: rgba(20, 20, 19, 0.10);
+    --hairline-strong: rgba(20, 20, 19, 0.18);
+    --accent: #141413;
+    --accent-mark: #c8432e;
+    --hover: rgba(0, 0, 0, 0.04);
+    --active: rgba(0, 0, 0, 0.07);
+    --focus: #6b97ff;
+    --radius-control: 20px;
+    --radius-card: 24px;
+    --radius-nested: 16px;
+    --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.04), 0 8px 24px rgba(20, 20, 19, 0.04);
+    --shadow-drawer: -12px 0 40px rgba(20, 20, 19, 0.12);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    --font-serif: "Cormorant Garamond", "Instrument Serif", "Songti SC", "Noto Serif SC", Georgia, serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Archival subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 999;
+  }
+
+  .wrap {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* Topbar */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(247, 247, 245, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .topbar-inner {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--ink);
+    box-shadow: 0 0 0 3px rgba(20, 20, 19, 0.08);
+  }
+  .brand-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .topbar-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--hairline);
+    background: var(--surface-1);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background 100ms ease, border-color 100ms ease;
+  }
+  .pill-link:hover {
+    background: var(--surface-2);
+    border-color: var(--hairline-strong);
+  }
+  .pill-link.primary {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .pill-link.primary:hover {
+    background: #2b2b28;
+  }
+
+  /* Hero Editorial Header */
+  .hero {
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 40px;
+    align-items: end;
+  }
+  .hero-index {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-index span.mark {
+    color: var(--accent-mark);
+    font-weight: 600;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(36px, 4.6vw, 60px);
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+  }
+  .hero-lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-item strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .stat-item span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Controls Bar (BoringUI Pill Controls) */
+  .controls {
+    padding: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+  }
+  .tab-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    height: 32px;
+    padding: 0 14px;
+    border-radius: var(--radius-control);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 100ms ease, color 100ms ease, box-shadow 100ms ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn[aria-selected="true"] {
+    background: var(--surface-1);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(20,20,19,0.08);
+  }
+  .tab-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    opacity: 0.65;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .search-wrap {
+    position: relative;
+    min-width: 260px;
+    flex: 0 1 320px;
+  }
+  .search-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 16px 0 36px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface-1);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 100ms ease, box-shadow 100ms ease;
+  }
+  .search-input:focus {
+    border-color: var(--focus);
+    box-shadow: 0 0 0 2px rgba(107, 151, 255, 0.25);
+  }
+  .search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  /* Grid of 20 Worlds */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 22px;
+    padding-bottom: 72px;
+  }
+
+  .world-card {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    box-shadow: var(--shadow-card);
+  }
+  .world-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--hairline-strong);
+    box-shadow: 0 4px 12px rgba(20, 20, 19, 0.06), 0 16px 32px rgba(20, 20, 19, 0.06);
+  }
+  .world-card:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Live Mini Art Plate */
+  .plate {
+    position: relative;
+    height: 204px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .plate-art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .plate-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .plate-code {
+    padding: 2px 9px;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+  }
+  .plate-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+  .plate-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+  }
+
+  .plate-center {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    margin-bottom: 10px;
+  }
+  .plate-title {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+  .plate-sub {
+    margin: 5px 0 0;
+    font-size: 12px;
+    opacity: 0.78;
+  }
+
+  /* Embedded BoringUI Mini Slice inside Plate */
+  .plate-bui {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    backdrop-filter: blur(10px);
+  }
+  .plate-bui-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .plate-bui-pill {
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* Card Meta Body */
+  .card-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-name {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .card-cat {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .card-motif {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-footer {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .swatches {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+  }
+  .domain-tag {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 195px;
+  }
+
+  /* Drawer Backdrop & Panel */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 20, 19, 0.34);
+    backdrop-filter: blur(4px);
+    z-index: 80;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease;
+  }
+  .drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .drawer {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: min(560px, calc(100vw - 24px));
+    background: var(--surface-1);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-drawer);
+    z-index: 90;
+    transform: translateX(calc(100% + 24px));
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .drawer-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    background: var(--surface-2);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .drawer-close:hover { background: var(--surface-3); }
+  .drawer-content {
+    padding: 20px 22px 28px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .drawer-preview {
+    border-radius: var(--radius-nested);
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+  }
+  .spec-block h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .spec-block p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .palette-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 8px;
+  }
+  .palette-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 14px;
+    border: 1px solid var(--hairline);
+    background: var(--canvas);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink);
+  }
+  .palette-chip:hover { border-color: var(--hairline-strong); }
+  .palette-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    flex-shrink: 0;
+  }
+  .prompt-box {
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-nested);
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: var(--ink);
+  }
+  .drawer-actions {
+    padding: 14px 22px;
+    border-top: 1px solid var(--hairline);
+    background: var(--surface-1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .btn {
+    height: 36px;
+    padding: 0 18px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface-1);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn.primary {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .btn.primary:hover { background: #2c2c29; }
+
+  footer.site-footer {
+    border-top: 1px solid var(--hairline);
+    padding: 28px 0 44px;
+    color: var(--muted);
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 18px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+    .topbar-links .hide-sm { display: none; }
+    .hero-index { flex-wrap: wrap; gap: 8px; }
+  }
+  @media (max-width: 540px) {
+    .brand-meta { display: none; }
+    h1 { font-size: 32px; line-height: 1.12; }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; border-radius: 20px; -webkit-overflow-scrolling: touch; }
+    .tab-btn { flex-shrink: 0; }
+    .search-wrap { min-width: 0; flex: 1 1 100%; }
+    .search-input { font-size: 16px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Boring Studio</span>
+        <span class="brand-meta">Art Landing · W01–W20</span>
+      </a>
+      <nav class="topbar-links" aria-label="活代码样例">
+        <a class="pill-link hide-sm" href="./w01-solitude.html">W01 极地清算</a>
+        <a class="pill-link hide-sm" href="./w11-risograph.html">W11 孔版协作</a>
+        <a class="pill-link primary" href="./w07-prismata.html">W07 光学引擎 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-index">
+            <span class="mark">CATALOGUE 01</span>
+            <span>BORINGUI OPEN-SOURCE DESIGN SUITE</span>
+            <span>MIT LICENSE</span>
+          </div>
+          <h1>20 套原创艺术官网视觉世界</h1>
+        </div>
+        <div>
+          <p class="hero-lead">
+            拒绝紫黑渐变与套娃 SaaS 模板。每套世界定义完整色温、材质物理、前景遮挡层次与
+            <strong>BoringUI 真实组件嵌景校准</strong>，让艺术指导从首屏一以贯之到页脚。点击任意卡片查看完整规格与可复制派生提示词。
+          </p>
+          <div class="hero-stats">
+            <div class="stat-item"><strong>20</strong><span>原创视觉世界</span></div>
+            <div class="stat-item"><strong>4</strong><span>美学门类</span></div>
+            <div class="stat-item"><strong>112</strong><span>可嵌景 BoringUI 项</span></div>
+            <div class="stat-item"><strong>8</strong><span>完整活代码官网</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="筛选与检索">
+      <div class="tabs" role="tablist" id="categoryTabs">
+        <button class="tab-btn" role="tab" aria-selected="true" data-cat="all">全部 <span class="tab-count">20</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-cat="terrain">自然与地貌 <span class="tab-count">5</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-cat="optics">光学与暗房 <span class="tab-count">5</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-cat="print">纸本与印艺 <span class="tab-count">5</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-cat="material">材质与器物 <span class="tab-count">5</span></button>
+      </div>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="搜索代号、材质或行业" aria-label="搜索视觉世界" />
+      </div>
+    </section>
+
+    <section class="grid" id="worldGrid" aria-live="polite"></section>
+
+    <footer class="site-footer">
+      <div><strong>Boring Studio</strong> · Open-Source UI Design Suite for BoringUI · MIT License</div>
+      <div>技能入口：<code>skills/boring-art-landing/SKILL.md</code> · 规格目录：<code>references/worlds-catalog.md</code></div>
+    </footer>
+  </main>
+
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <div>
+        <div id="drawerCode" style="font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:0.06em;"></div>
+        <div id="drawerTitle" style="font-size:17px;font-weight:600;margin-top:2px;"></div>
+      </div>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭详情">×</button>
+    </div>
+    <div class="drawer-content" id="drawerContent"></div>
+    <div class="drawer-actions">
+      <button class="btn" id="copyPromptBtn" type="button">复制派生提示词</button>
+      <a class="btn primary" id="liveDemoBtn" href="#" style="display:none;">打开完整活代码样板 →</a>
+    </div>
+  </aside>
+
+<script>
+const WORLDS = [
+  {
+    id: "W01", name: "Solitude", zh: "极地玄武岩与冰雾", cat: "terrain", catLabel: "I · 自然与地貌",
+    domain: "企业财务 · 跨境清算 · 金融基建", dark: true, serif: true,
+    canvas: "#0D1114", surface: "#151B20", ink: "#EEF2F5", muted: "#94A3AF", accent: "#A8C7D8",
+    motif: "玄武岩柱状节理的冷黑地质质感叠加水平极地薄雾，静谧、厚重、零浮躁。",
+    fg: "底部与右侧半透明极地冰雾剪影 + 极细经纬标尺，滚动时雾层向两侧散开露出真实金融账本。",
+    bui: "深冷青灰表面（#141A1F→#242E36），pill 20/24px，健康项静默、异常风控亮冰青或琥珀点。",
+    avoid: "禁用霓虹蓝紫发光、纯黑 #000、厚重白阴影。",
+    typo: "Cormorant Garamond / Noto Serif SC Light + Inter + JetBrains Mono",
+    buiSample: { label: "EUR/USD 清算", value: "€4,820,400", pill: "正常" },
+    liveHref: "./w01-solitude.html",
+    artSvg: (w) => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <defs>
+        <linearGradient id="g01" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#19242C"/><stop offset="60%" stop-color="#0D1114"/><stop offset="100%" stop-color="#090C0E"/></linearGradient>
+        <radialGradient id="m01" cx="78%" cy="35%" r="55%"><stop offset="0%" stop-color="#A8C7D8" stop-opacity="0.28"/><stop offset="100%" stop-color="#0D1114" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="400" height="220" fill="url(#g01)"/>
+      <rect width="400" height="220" fill="url(#m01)"/>
+      <path d="M0 155 Q110 132 220 148 T400 135 L400 220 L0 220 Z" fill="#A8C7D8" fill-opacity="0.10"/>
+      <line x1="0" y1="142" x2="400" y2="142" stroke="#EEF2F5" stroke-opacity="0.14" stroke-dasharray="2 6"/>
+    </svg>`
+  },
+  {
+    id: "W02", name: "Alabaster", zh: "托斯卡纳雪花石膏与正午光影", cat: "terrain", catLabel: "I · 自然与地貌",
+    domain: "建筑空间 · 高端消费 · 作品集", dark: false, serif: true,
+    canvas: "#F5F1EA", surface: "#FBF9F5", ink: "#1C1917", muted: "#6E655D", accent: "#A66A3E",
+    motif: "温润雪花石膏与 38° 斜射窗格日光树影，画廊般克制的暖白呼吸感。",
+    fg: "前景柔和枝叶投影（multiply 0.14）随滚动轻移，建立日光空间纵深。",
+    bui: "暖纸白表面 #FBF9F5 替代冷白，暖褐透明 hover，保留 24px 容器微明度分层。",
+    avoid: "禁用冷灰 #F3F4F6 破坏暖调、禁用粗黑描边。",
+    typo: "Fraunces / Songti SC + Plus Jakarta Sans",
+    buiSample: { label: "空间档期", value: "06 席可约", pill: "预约" },
+    liveHref: "./w02-alabaster.html",
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <rect width="400" height="220" fill="#F5F1EA"/>
+      <polygon points="180,0 400,0 400,150 260,220" fill="#E6DAC8" opacity="0.58"/>
+      <polygon points="240,0 350,0 210,220 120,220" fill="#FFFFFF" opacity="0.45"/>
+      <circle cx="325" cy="64" r="54" fill="#A66A3E" fill-opacity="0.14"/>
+    </svg>`
+  },
+  {
+    id: "W03", name: "Caldera", zh: "冷却熔岩裂隙与余烬炭黑", cat: "terrain", catLabel: "I · 自然与地貌",
+    domain: "GPU 算力集群 · 分布式数据库 · 推理引擎", dark: true, serif: false,
+    canvas: "#100E0D", surface: "#191614", ink: "#F4EFEA", muted: "#9B9188", accent: "#E85D2A",
+    motif: "哑光玄武炭表面仅露出一道不足 4% 面积的高温余烬裂隙，力量克制。",
+    fg: "暗色岩石轮廓半遮标题下沿，配一条随滚动延展的余烬能量细线串联算力拓扑。",
+    bui: "炭黑表面配 1px 暖灰边线，GPU 节点峰值负载亮余烬炽橙脉冲点。",
+    avoid: "禁用赛博红蓝对撞、禁用满屏火焰动效。",
+    typo: "Space Grotesk Medium + JetBrains Mono",
+    buiSample: { label: "H200 集群", value: "94.2% util", pill: "炽热" },
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <defs><radialGradient id="g03" cx="68%" cy="46%" r="48%"><stop offset="0%" stop-color="#E85D2A" stop-opacity="0.55"/><stop offset="45%" stop-color="#E85D2A" stop-opacity="0.12"/><stop offset="100%" stop-color="#100E0D" stop-opacity="0"/></radialGradient></defs>
+      <rect width="400" height="220" fill="#100E0D"/>
+      <rect width="400" height="220" fill="url(#g03)"/>
+      <path d="M120 220 L235 128 L272 95 L340 0" stroke="#E85D2A" stroke-width="2" fill="none" stroke-opacity="0.9"/>
+      <path d="M235 128 L315 152" stroke="#E85D2A" stroke-width="1" fill="none" stroke-opacity="0.45"/>
+    </svg>`
+  },
+  {
+    id: "W04", name: "Tidal", zh: "潮间带镜面盐滩与晴雾天光", cat: "terrain", catLabel: "I · 自然与地貌",
+    domain: "清洁能源调度 · 跨境物流 · 航空气象", dark: false, serif: false,
+    canvas: "#EFF3F5", surface: "#F9FBFC", ink: "#10212B", muted: "#556D7A", accent: "#1D6F8A",
+    motif: "水天一色的无边盐滩反射，浅雾青与珍珠白交融在冷静地平线。",
+    fg: "水平水波折射带 + 倒影渐隐层，滚动时地平线压缩成顶部调度时间轴。",
+    bui: "清透 #F9FBFC 卡片承载实时调度表，选中态用极淡冰青底 rgba(29,111,138,0.08)。",
+    avoid: "禁用重暗阴影、禁用高饱和亮绿环保俗套。",
+    typo: "Manrope Light + IBM Plex Mono",
+    buiSample: { label: "并网出力", value: "1,420 MW", pill: "平衡" },
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <defs><linearGradient id="g04" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCE8EE"/><stop offset="48%" stop-color="#F6FAFC"/><stop offset="52%" stop-color="#CFE0E8"/><stop offset="100%" stop-color="#EFF3F5"/></linearGradient></defs>
+      <rect width="400" height="220" fill="url(#g04)"/>
+      <line x1="0" y1="108" x2="400" y2="108" stroke="#1D6F8A" stroke-opacity="0.32" stroke-width="1"/>
+      <ellipse cx="290" cy="108" rx="80" ry="6" fill="#1D6F8A" fill-opacity="0.12"/>
+    </svg>`
+  },
+  {
+    id: "W05", name: "Mossline", zh: "京都湿润青苔石阶与晨雾", cat: "terrain", catLabel: "I · 自然与地貌",
+    domain: "深度写作 · 知识库 · 专注与思考工具", dark: false, serif: true,
+    canvas: "#F2F2ED", surface: "#FAF9F5", ink: "#1C241E", muted: "#5E6B60", accent: "#3E5C43",
+    motif: "潮湿青石与天鹅绒深苔绿的静谧对照，温润微灰底色营造慢思考心流。",
+    fg: "石阶边缘与水汽晨雾羽化层，滚动退入无干扰文档工作区。",
+    bui: "静默文档与侧栏导航，主按钮深苔绿 #3E5C43 配白字，宽行高 1.65。",
+    avoid: "禁用高对比霓虹绿、禁用密集促销弹窗。",
+    typo: "Newsreader / Noto Serif SC + Inter",
+    buiSample: { label: "专注会话", value: "42:15", pill: "心流" },
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <rect width="400" height="220" fill="#F2F2ED"/>
+      <ellipse cx="320" cy="60" rx="120" ry="70" fill="#3E5C43" fill-opacity="0.18"/>
+      <ellipse cx="270" cy="130" rx="95" ry="42" fill="#5E6B60" fill-opacity="0.12"/>
+      <rect x="0" y="0" width="400" height="80" fill="#FAF9F5" fill-opacity="0.45"/>
+    </svg>`
+  },
+  {
+    id: "W06", name: "Vermilion", zh: "银盐暗房安全灯与微粒胶片", cat: "optics", catLabel: "II · 光学与暗房",
+    domain: "前沿 AI 实验室 · 模型评测 · 可观测性", dark: true, serif: true,
+    canvas: "#110D0D", surface: "#1B1414", ink: "#F3ECE9", muted: "#9E8D89", accent: "#D9381E",
+    motif: "暗房冲洗槽深炭底，一束朱红安全灯斜照显影轮廓，带真实银盐微粒。",
+    fg: "暗房渐晕与胶片齿孔标尺，滚动触发“显影效果”让模型评测表渐清。",
+    bui: "暗底表面配朱红 dot badge，严谨等宽表格呈现 eval 分数。",
+    avoid: "禁用满屏报错红、禁用廉价霓虹发光字。",
+    typo: "Instrument Serif + JetBrains Mono",
+    buiSample: { label: "Eval 显影", value: "91.4%", pill: "REC" },
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <defs><radialGradient id="g06" cx="80%" cy="22%" r="62%"><stop offset="0%" stop-color="#D9381E" stop-opacity="0.58"/><stop offset="55%" stop-color="#7A1D12" stop-opacity="0.18"/><stop offset="100%" stop-color="#110D0D" stop-opacity="0"/></radialGradient></defs>
+      <rect width="400" height="220" fill="#110D0D"/>
+      <rect width="400" height="220" fill="url(#g06)"/>
+      <line x1="364" y1="0" x2="364" y2="220" stroke="#F3ECE9" stroke-opacity="0.14" stroke-dasharray="6 6"/>
+    </svg>`
+  },
+  {
+    id: "W07", name: "Prismata", zh: "普鲁士蓝光学棱镜与焦散折射", cat: "optics", catLabel: "II · 光学与暗房",
+    domain: "视觉 AI · 3D 渲染引擎 · 实时视频", dark: true, serif: false,
+    canvas: "#091322", surface: "#101E33", ink: "#EEF4FA", muted: "#8DA4C2", accent: "#5B9BFF",
+    motif: "深普鲁士蓝光学暗室中玻璃棱镜折射出的冷蓝焦散光带，精密如蔡司镜头。",
+    fg: "透明棱镜高光折线叠加标题局部，随指针/滚动微调折射角。",
+    bui: "深钴蓝表面配 BoringUI progressive-blur 与实时渲染参数滑块。",
+    avoid: "禁用廉价彩虹渐变、禁用重度糊脸模糊。",
+    typo: "Inter Light–Medium + JetBrains Mono",
+    buiSample: { label: "IOR 折射", value: "1.52 · 60fps", pill: "实时" },
+    liveHref: "./w07-prismata.html",
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <defs>
+        <linearGradient id="g07" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0B192E"/><stop offset="100%" stop-color="#070E1A"/></linearGradient>
+        <linearGradient id="b07" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7CE0F4" stop-opacity="0"/><stop offset="50%" stop-color="#5B9BFF" stop-opacity="0.48"/><stop offset="100%" stop-color="#7CE0F4" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect width="400" height="220" fill="url(#g07)"/>
+      <polygon points="210,16 320,165 145,165" fill="#5B9BFF" fill-opacity="0.11" stroke="#7CE0F4" stroke-opacity="0.45" stroke-width="1"/>
+      <polygon points="0,120 215,92 400,52 400,82 215,104 0,136" fill="url(#b07)"/>
+    </svg>`
+  },
+  {
+    id: "W08", name: "Radiography", zh: "植物与贝壳 X 光透视底片", cat: "optics", catLabel: "II · 光学与暗房",
+    domain: "生物科技 · 医疗影像 · 精密材料分析", dark: true, serif: false,
+    canvas: "#0B0F12", surface: "#12181D", ink: "#E8F1F2", muted: "#7E9399", accent: "#8EDCE6",
+    motif: "灯箱透视底片的冷白微青结构纹理，精密、理性、科学级透明感。",
+    fg: "十字准星标尺与半透明结构轮廓线，随滚动执行断层扫描掠过样本工作台。",
+    bui: "高密度无多余框线的样本网格 records-table，冷青选中高亮。",
+    avoid: "禁用科幻电影 HUD 装饰圈、禁用故障闪烁。",
+    typo: "IBM Plex Sans Light + IBM Plex Mono",
+    buiSample: { label: "切片坐标", value: "Z-048 μm", pill: "检出" },
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <rect width="400" height="220" fill="#0B0F12"/>
+      <circle cx="290" cy="100" r="68" fill="none" stroke="#8EDCE6" stroke-opacity="0.22" stroke-width="1"/>
+      <circle cx="290" cy="100" r="42" fill="#8EDCE6" fill-opacity="0.08" stroke="#8EDCE6" stroke-opacity="0.38"/>
+      <circle cx="290" cy="100" r="18" fill="none" stroke="#E8F1F2" stroke-opacity="0.45"/>
+      <line x1="210" y1="100" x2="370" y2="100" stroke="#8EDCE6" stroke-opacity="0.18"/>
+      <line x1="290" y1="20" x2="290" y2="180" stroke="#8EDCE6" stroke-opacity="0.18"/>
+    </svg>`
+  },
+  {
+    id: "W09", name: "Aerochrome", zh: "红外航空摄影绯红林冠与冷蓝水系", cat: "optics", catLabel: "II · 光学与暗房",
+    domain: "全球边缘网络 · 地理空间 · 云安全拓扑", dark: true, serif: true,
+    canvas: "#12141C", surface: "#1A1D28", ink: "#F5F2F3", muted: "#9FA3B5", accent: "#D93B6A",
+    motif: "红外反转片独有色谱：深靛水系与克制绯红植被地形构成强烈记忆锚点。",
+    fg: "半透明等高线与航拍经纬十字格栅，滚动放大聚焦全球节点延迟表。",
+    bui: "深靛灰表面承载节点表，正常静音、延迟异常亮红外绯红状态点。",
+    avoid: "禁用荧光粉紫渐变、禁用赛博网格地板。",
+    typo: "Instrument Serif + Inter + JetBrains Mono",
+    buiSample: { label: "Edge PoP", value: "14.2 ms", pill: "SIN-02" },
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <rect width="400" height="220" fill="#12141C"/>
+      <path d="M180 0 C220 60 280 50 400 90 L400 0 Z" fill="#D93B6A" fill-opacity="0.34"/>
+      <path d="M220 220 C260 150 310 140 400 110 L400 220 Z" fill="#4E74A6" fill-opacity="0.32"/>
+      <path d="M160 18 Q260 80 390 64" fill="none" stroke="#F5F2F3" stroke-opacity="0.16"/>
+      <path d="M140 46 Q250 115 390 98" fill="none" stroke="#F5F2F3" stroke-opacity="0.11"/>
+    </svg>`
+  },
+  {
+    id: "W10", name: "Nocturne", zh: "午夜天文台黄铜星图与深靛夜空", cat: "optics", catLabel: "II · 光学与暗房",
+    domain: "长周期风控 · 航天轨道 · 量化研究", dark: true, serif: true,
+    canvas: "#0C101B", surface: "#131929", ink: "#F0ECE1", muted: "#949BB0", accent: "#C8A96E",
+    motif: "19 世纪天文台精密铜版星图与氧化黄铜刻度弧线，庄重深远可托付。",
+    fg: "细如发丝的黄铜经纬仪圆弧随滚动缓慢旋转 12°，绝不遮挡正文。",
+    bui: "深靛卡片 + 氧化黄铜细线 + 象牙白主按钮，指标等宽严谨对齐。",
+    avoid: "禁用土豪金渐变、禁用廉价星空粒子满屏飞。",
+    typo: "Cormorant Garamond + IBM Plex Mono",
+    buiSample: { label: "长期敞口", value: "0.42 σ", pill: "稳态" },
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <rect width="400" height="220" fill="#0C101B"/>
+      <circle cx="330" cy="110" r="105" fill="none" stroke="#C8A96E" stroke-opacity="0.28" stroke-dasharray="3 5"/>
+      <circle cx="330" cy="110" r="72" fill="none" stroke="#C8A96E" stroke-opacity="0.44"/>
+      <circle cx="282" cy="56" r="2.2" fill="#F0ECE1"/>
+      <circle cx="352" cy="78" r="1.6" fill="#C8A96E"/>
+      <circle cx="242" cy="118" r="1.4" fill="#F0ECE1" fill-opacity="0.7"/>
+    </svg>`
+  },
+  {
+    id: "W11", name: "Risograph", zh: "瑞士双专色孔版套印与粗网点", cat: "print", catLabel: "III · 纸本与印艺",
+    domain: "创意协作 · 活动平台 · 开源社区", dark: false, serif: false,
+    canvas: "#F7F3E8", surface: "#FCF9F2", ink: "#161A2B", muted: "#575B6E", accent: "#1A4CE0",
+    motif: "暖米无涂布纸底，钴蓝与朱橙两支专色油墨以 multiply 叠印生出暗紫第三色。",
+    fg: "半透明孔版网点色块轻压主标题一角，制造真实叠印错位触感。",
+    bui: "纸白表面放 BoringUI pill 按钮与筛选表，主按钮钴蓝、标签朱橙、数据冷静。",
+    avoid: "禁用超过 2 种油墨专色、禁用塑料渐变。",
+    typo: "Helvetica Neue / Inter Bold + IBM Plex Mono",
+    buiSample: { label: "印次排期", value: "12 场活动", pill: "开售" },
+    liveHref: "./w11-risograph.html",
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <rect width="400" height="220" fill="#F7F3E8"/>
+      <circle cx="275" cy="84" r="64" fill="#1A4CE0" fill-opacity="0.76" style="mix-blend-mode:multiply"/>
+      <circle cx="322" cy="114" r="56" fill="#F04E23" fill-opacity="0.78" style="mix-blend-mode:multiply"/>
+    </svg>`
+  },
+  {
+    id: "W12", name: "Letterpress", zh: "600g 棉纸压凹与铅字墨韵", cat: "print", catLabel: "III · 纸本与印艺",
+    domain: "法律科技 · 财务审计 · 出版与研究", dark: false, serif: true,
+    canvas: "#F4F0E8", surface: "#FAF8F3", ink: "#1B1917", muted: "#6B645B", accent: "#7A2E2E",
+    motif: "厚重棉纸纤维肌理与 1px 微压凹排版，庄重如百年精装专著。",
+    fg: "棉纸纤维滤镜贯穿全页，首屏右侧以极简浮雕线稿印章静默定调。",
+    bui: "BoringUI diff-table 修订对比直接融入棉纸暖底，火漆深红标删改。",
+    avoid: "禁用花哨弹跳动效、禁用荧光高亮。",
+    typo: "EB Garamond / Noto Serif SC + Inter",
+    buiSample: { label: "条款修订", value: "v4.2 终审", pill: "核准" },
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <rect width="400" height="220" fill="#F4F0E8"/>
+      <rect x="24" y="18" width="352" height="184" fill="none" stroke="#1B1917" stroke-opacity="0.14"/>
+      <circle cx="322" cy="70" r="28" fill="none" stroke="#7A2E2E" stroke-opacity="0.55" stroke-width="1.2"/>
+      <circle cx="322" cy="70" r="22" fill="none" stroke="#7A2E2E" stroke-opacity="0.3" stroke-dasharray="2 3"/>
+    </svg>`
+  },
+  {
+    id: "W13", name: "Cyanotype", zh: "19 世纪普鲁士蓝晒建筑图纸", cat: "print", catLabel: "III · 纸本与印艺",
+    domain: "CAD / BIM · 工业制造 · 机器人与硬件", dark: true, serif: false,
+    canvas: "#10345C", surface: "#154070", ink: "#F3F7FB", muted: "#A8C4E0", accent: "#F2C96B",
+    motif: "手工涂布铁盐显影的深普鲁士蓝晒底 + 清脆纯白工程投影线与尺寸公差。",
+    fg: "白色矢量工程剖面线随滚动展开尺寸标注，连向真实参数表。",
+    bui: "蓝晒框架内配等宽工程参数表，可切 rounded 8px 呼应机械制图感。",
+    avoid: "禁用普通科技浅蓝渐变、禁用圆胖卡通图标。",
+    typo: "IBM Plex Sans + IBM Plex Mono",
+    buiSample: { label: "公差检测", value: "±0.02 mm", pill: "PASS" },
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <rect width="400" height="220" fill="#10345C"/>
+      <path d="M0 44 H400 M0 88 H400 M0 132 H400 M0 176 H400 M80 0 V220 M160 0 V220 M240 0 V220 M320 0 V220" stroke="#F3F7FB" stroke-opacity="0.10"/>
+      <rect x="230" y="34" width="110" height="78" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.2"/>
+      <circle cx="285" cy="73" r="24" fill="none" stroke="#F2C96B" stroke-opacity="0.85" stroke-dasharray="4 3"/>
+    </svg>`
+  },
+  {
+    id: "W14", name: "Archival", zh: "博物馆策展图录与编目索引卡", cat: "print", catLabel: "III · 纸本与印艺",
+    domain: "设计系统 · 文档平台 · 开源项目官网", dark: false, serif: false,
+    canvas: "#F7F7F5", surface: "#FFFFFF", ink: "#141413", muted: "#6B6B66", accent: "#C8432E",
+    motif: "美术馆图录的严格瑞士网格、FIG.01 编目编号与极净中性灰纸面（最贴近 BoringUI 原生气质）。",
+    fg: "半透明硫酸纸目录页签层叠在画作之上，滚动固定贴边导览。",
+    bui: "零摩擦原生 BoringUI pill 控件与 --surface-1..8 层次，朱标仅作索引点缀。",
+    avoid: "禁用营销口号堆砌、禁用大面积彩色块。",
+    typo: "Inter + JetBrains Mono",
+    buiSample: { label: "FIG. 14", value: "112 items", pill: "MIT" },
+    liveHref: "./w14-archival.html",
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <rect width="400" height="220" fill="#F7F7F5"/>
+      <line x1="133" y1="0" x2="133" y2="220" stroke="#141413" stroke-opacity="0.08"/>
+      <line x1="266" y1="0" x2="266" y2="220" stroke="#141413" stroke-opacity="0.08"/>
+      <rect x="282" y="28" width="90" height="90" rx="16" fill="#FFFFFF" stroke="#141413" stroke-opacity="0.12"/>
+      <circle cx="300" cy="46" r="5" fill="#C8432E"/>
+    </svg>`
+  },
+  {
+    id: "W15", name: "Newsprint", zh: "国际金融大报极密栏格与暖灰纸", cat: "print", catLabel: "III · 纸本与印艺",
+    domain: "实时行情 · 研报终端 · 商业情报", dark: false, serif: true,
+    canvas: "#F3EBE0", surface: "#FAF5EE", ink: "#1A1715", muted: "#665E57", accent: "#0F5499",
+    motif: "类《金融时报》暖杏新闻纸 + 严格发丝竖栏 + 极高信息密度而零焦虑。",
+    fg: "双层细发丝报头横线与静态/克制步进行情标尺。",
+    bui: "直接嵌入 BoringUI filter-table、insight-cards 与 number-flow，零套娃盒。",
+    avoid: "禁用肥厚大圆角卡片破坏报刊栏格秩序。",
+    typo: "Newsreader Bold + Inter + IBM Plex Mono",
+    buiSample: { label: "指数播报", value: "+1.84%", pill: "快讯" },
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <rect width="400" height="220" fill="#F3EBE0"/>
+      <line x1="18" y1="42" x2="382" y2="42" stroke="#1A1715" stroke-opacity="0.45" stroke-width="1.5"/>
+      <line x1="18" y1="46" x2="382" y2="46" stroke="#1A1715" stroke-opacity="0.2"/>
+      <line x1="200" y1="54" x2="200" y2="180" stroke="#1A1715" stroke-opacity="0.15"/>
+      <rect x="218" y="64" width="150" height="46" fill="#0F5499" fill-opacity="0.10"/>
+    </svg>`
+  },
+  {
+    id: "W16", name: "Anodized", zh: "阳极氧化钛灰与精密 CNC 倒角", cat: "material", catLabel: "IV · 材质与器物",
+    domain: "开发者 IDE · 本地 AI 客户端 · 桌面硬件", dark: true, serif: false,
+    canvas: "#161719", surface: "#1E2023", ink: "#F2F3F5", muted: "#90969E", accent: "#FF6B2C",
+    motif: "喷砂钛金属微粒 + 1px 顶部高光倒角，Dieter Rams 与精密仪器工艺美学。",
+    fg: "机身倒角剪影与微斜拉丝高光，滚动切入真实桌面软件界面。",
+    bui: "深色 BoringUI 表面配 1px 金属顶高光，机械橙仅用于唯一主操作和激活灯。",
+    avoid: "禁用厚重拟物渐变、禁用 RGB 电竞灯效。",
+    typo: "Inter / Geist + JetBrains Mono",
+    buiSample: { label: "Daemon", value: "0.4 ms", pill: "ACTIVE" },
+    liveHref: "./w16-anodized.html",
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <defs><linearGradient id="g16" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#25282D"/><stop offset="100%" stop-color="#131416"/></linearGradient></defs>
+      <rect width="400" height="220" fill="url(#g16)"/>
+      <rect x="220" y="28" width="152" height="96" rx="20" fill="#1E2023" stroke="#FFFFFF" stroke-opacity="0.14"/>
+      <circle cx="348" cy="52" r="6" fill="#FF6B2C"/>
+    </svg>`
+  },
+  {
+    id: "W17", name: "Fluted", zh: "长虹压花玻璃与柔焦日光温室", cat: "material", catLabel: "IV · 材质与器物",
+    domain: "健康睡眠 · 智能家居 · 温润消费 App", dark: false, serif: false,
+    canvas: "#F4F6F3", surface: "#FFFFFF", ink: "#18221D", muted: "#5D6E64", accent: "#3B7A57",
+    motif: "竖向周期折射长虹玻璃后透出清晨暖光与淡绿叶影，干净、通透、治愈。",
+    fg: "周期竖条长虹折射带半遮光斑，滚动时玻璃幕上移露出清晰产品界面。",
+    bui: "浅色 pill 控件（20/24px）配 progressive-blur，柔顺自然。",
+    avoid: "禁用脏灰模糊、禁用重投影。",
+    typo: "Plus Jakarta Sans + DM Sans",
+    buiSample: { label: "室内气候", value: "22.5°C", pill: "舒适" },
+    liveHref: "./w17-fluted.html",
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <defs>
+        <pattern id="flute" width="14" height="220" patternUnits="userSpaceOnUse">
+          <rect width="7" height="220" fill="#FFFFFF" fill-opacity="0.32"/>
+          <rect x="7" width="7" height="220" fill="#18221D" fill-opacity="0.04"/>
+        </pattern>
+      </defs>
+      <rect width="400" height="220" fill="#F4F6F3"/>
+      <circle cx="300" cy="70" r="85" fill="#3B7A57" fill-opacity="0.22"/>
+      <circle cx="240" cy="120" r="64" fill="#D5E8C8" fill-opacity="0.48"/>
+      <rect width="400" height="220" fill="url(#flute)"/>
+    </svg>`
+  },
+  {
+    id: "W18", name: "Kiln", zh: "手工柴烧陶土釉面与原色亚麻", cat: "material", catLabel: "IV · 材质与器物",
+    domain: "独立消费品牌 · 饮食咖啡 · 手作电商", dark: false, serif: true,
+    canvas: "#F3ECE4", surface: "#FAF6F0", ink: "#261C16", muted: "#756256", accent: "#B8502C",
+    motif: "哑光赤陶颗粒、未漂白亚麻暖米与深釉褐的温润平衡，有人情味且耐看。",
+    fg: "手作陶器轮廓剪影与亚麻细织纹，滚动切换单品配置器与批次号。",
+    bui: "BoringUI 选项与预订表单切暖陶色板，移动端触控区 ≥ 44px。",
+    avoid: "禁用促销大红黄字、禁用冷白卡片浮在暖米底上。",
+    typo: "Fraunces + DM Sans",
+    buiSample: { label: "春季窑次", value: "¥280 / 件", pill: "限量" },
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <rect width="400" height="220" fill="#F3ECE4"/>
+      <path d="M270 220 C255 150 268 84 316 58 C362 84 374 150 356 220 Z" fill="#B8502C" fill-opacity="0.24"/>
+      <ellipse cx="316" cy="58" rx="22" ry="6" fill="#261C16" fill-opacity="0.16"/>
+    </svg>`
+  },
+  {
+    id: "W19", name: "Porcelain", zh: "景德镇影青瓷釉与极细钴蓝边线", cat: "material", catLabel: "IV · 材质与器物",
+    domain: "私人财富 · 高端会员 · 精品文化平台", dark: false, serif: true,
+    canvas: "#F3F6F7", surface: "#FBFCFD", ink: "#16222E", muted: "#5E7182", accent: "#244B8A",
+    motif: "天青近白的影青瓷釉光泽配 1px 极细钴蓝画线与大片留白，雅致现代。",
+    fg: "瓷釉柔弧高光与极细青花边界线，滚动平缓克制。",
+    bui: "极净白瓷卡片 + 细钴蓝聚焦环与激活下划线，数字细体等宽。",
+    avoid: "禁用祥云、毛笔字、红印章等刻板堆砌。",
+    typo: "Cormorant Garamond / Noto Serif SC Light + Inter",
+    buiSample: { label: "私享托管", value: "Series III", pill: "已邀" },
+    liveHref: "./w19-porcelain.html",
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <defs><radialGradient id="g19" cx="72%" cy="32%" r="60%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E6EDF0"/></radialGradient></defs>
+      <rect width="400" height="220" fill="url(#g19)"/>
+      <path d="M220 20 Q320 40 370 140" fill="none" stroke="#244B8A" stroke-opacity="0.45" stroke-width="1.2"/>
+      <path d="M240 16 Q335 38 380 128" fill="none" stroke="#244B8A" stroke-opacity="0.18" stroke-width="1"/>
+    </svg>`
+  },
+  {
+    id: "W20", name: "Mercury", zh: "液态水银镜面与冷白实验室光", cat: "material", catLabel: "IV · 材质与器物",
+    domain: "音频合成器 · 空间计算 · 前沿硬件", dark: false, serif: false,
+    canvas: "#ECEEF0", surface: "#F8F9FA", ink: "#111315", muted: "#5C636B", accent: "#111315",
+    motif: "极高纯度冷白空间中悬浮的液态铬银曲面，未来感而零廉价赛博味。",
+    fg: "纯 SVG/Canvas 液态水银高光曲面悬浮于标题局部前方，响应指针微动。",
+    bui: "极致黑白灰 BoringUI（零多余彩色），借 --shadow-2/4 与 pill 20px 呈现精密感。",
+    avoid: "禁用彩虹全息渐变、禁用荧光蓝绿科技线。",
+    typo: "Space Grotesk Tight + JetBrains Mono",
+    buiSample: { label: "OSC Synth", value: "440.0 Hz", pill: "LIVE" },
+    artSvg: () => `<svg viewBox="0 0 400 220" preserveAspectRatio="none" width="100%" height="100%">
+      <defs>
+        <radialGradient id="g20" cx="38%" cy="32%" r="64%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="42%" stop-color="#C8CFD6"/>
+          <stop offset="76%" stop-color="#4A525A"/>
+          <stop offset="100%" stop-color="#111315"/>
+        </radialGradient>
+      </defs>
+      <rect width="400" height="220" fill="#ECEEF0"/>
+      <path d="M250 48 C295 26 356 44 358 92 C360 134 310 156 268 144 C224 132 208 68 250 48 Z" fill="url(#g20)" opacity="0.92"/>
+    </svg>`
+  }
+];
+
+let activeCat = "all";
+let searchQuery = "";
+let currentWorld = null;
+
+const grid = document.getElementById("worldGrid");
+const tabs = document.querySelectorAll(".tab-btn");
+const searchInput = document.getElementById("searchInput");
+const drawer = document.getElementById("drawer");
+const backdrop = document.getElementById("backdrop");
+const drawerClose = document.getElementById("drawerClose");
+const drawerCode = document.getElementById("drawerCode");
+const drawerTitle = document.getElementById("drawerTitle");
+const drawerContent = document.getElementById("drawerContent");
+const copyPromptBtn = document.getElementById("copyPromptBtn");
+const liveDemoBtn = document.getElementById("liveDemoBtn");
+
+function buildPrompt(w) {
+  return [
+    `使用 boring-art-landing 技能，基于视觉世界 ${w.id} · ${w.name}（${w.zh}）为【你的产品名称】设计并实现响应式官网（1440×900 与 390×844）：`,
+    `- 画布与色板：画布 ${w.canvas}，表面 ${w.surface}，主墨 ${w.ink}，唯一强调色 ${w.accent}。`,
+    `- 字体排印：${w.typo}，所有数字与时间使用 tabular-nums。`,
+    `- 前景深度层：${w.fg}`,
+    `- BoringUI 嵌景：${w.bui}（在页面中段嵌入真实可交互的产品切片，不用静态假图）。`,
+    `- 禁用项：${w.avoid}`,
+    `- 验收：用 tools/shoot.mjs 跑 desktop,mobile 截图与自动 lint，并确保从首屏到页脚保持同一视觉世界。`
+  ].join("\n");
+}
+
+function renderPlate(w, tall = false) {
+  const pillBg = w.dark ? "rgba(255,255,255,0.10)" : "rgba(20,20,19,0.07)";
+  const buiBg = w.dark ? "rgba(15,18,22,0.72)" : "rgba(255,255,255,0.78)";
+  const buiBorder = w.dark ? "rgba(255,255,255,0.14)" : "rgba(20,20,19,0.11)";
+  const titleFont = w.serif ? "var(--font-serif)" : "var(--font-sans)";
+  const titleWeight = w.serif ? "400" : "600";
+  const accentText = (w.accent === "#F2C96B" || w.accent === "#A8C7D8" || w.accent === "#8EDCE6" || w.accent === "#C8A96E") ? "#111315" : "#FFFFFF";
+
+  return `
+    <div class="plate" style="background:${w.canvas};color:${w.ink};${tall ? 'height:230px;border-bottom:0;' : ''}">
+      <div class="plate-art">${w.artSvg(w)}</div>
+      <div class="plate-top">
+        <span class="plate-code" style="background:${pillBg};color:${w.ink};">${w.id} · ${w.name}</span>
+        ${w.liveHref ? `<span class="plate-live-badge" style="background:${buiBg};color:${w.ink};border:1px solid ${buiBorder};"><span class="plate-live-dot" style="background:${w.accent};"></span>活代码样板</span>` : `<span style="opacity:0.65;">${w.dark ? 'DARK' : 'LIGHT'}</span>`}
+      </div>
+      <div class="plate-center">
+        <p class="plate-title" style="font-family:${titleFont};font-weight:${titleWeight};">${w.name}</p>
+        <p class="plate-sub">${w.zh}</p>
+      </div>
+      <div class="plate-bui" style="background:${buiBg};border:1px solid ${buiBorder};color:${w.ink};">
+        <span class="plate-bui-left">
+          <span class="plate-live-dot" style="background:${w.accent};"></span>
+          <span>${w.buiSample.label}</span>
+          <strong>${w.buiSample.value}</strong>
+        </span>
+        <span class="plate-bui-pill" style="background:${w.accent};color:${accentText};">${w.buiSample.pill}</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderGrid() {
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = WORLDS.filter((w) => {
+    if (activeCat !== "all" && w.cat !== activeCat) return false;
+    if (!q) return true;
+    return [w.id, w.name, w.zh, w.domain, w.motif, w.catLabel].join(" ").toLowerCase().includes(q);
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;padding:56px 24px;text-align:center;background:var(--surface-1);border:1px solid var(--hairline);border-radius:var(--radius-card);color:var(--muted);">没有匹配 “${searchQuery}” 的视觉世界，试试搜索 <strong>金融</strong>、<strong>光学</strong>、<strong>纸</strong> 或清空筛选。</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((w) => `
+    <article class="world-card" tabindex="0" role="button" data-id="${w.id}" aria-label="查看 ${w.id} ${w.name} 详情">
+      ${renderPlate(w)}
+      <div class="card-body">
+        <div class="card-head">
+          <span class="card-name">${w.id} · ${w.name}</span>
+          <span class="card-cat">${w.catLabel}</span>
+        </div>
+        <p class="card-motif">${w.motif}</p>
+        <div class="card-footer">
+          <div class="swatches" aria-label="色板">
+            <span class="swatch" style="background:${w.canvas}" title="画布 ${w.canvas}"></span>
+            <span class="swatch" style="background:${w.surface}" title="表面 ${w.surface}"></span>
+            <span class="swatch" style="background:${w.ink}" title="主墨 ${w.ink}"></span>
+            <span class="swatch" style="background:${w.accent}" title="强调 ${w.accent}"></span>
+          </div>
+          <span class="domain-tag">${w.domain}</span>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  grid.querySelectorAll(".world-card").forEach((el) => {
+    const open = () => openDrawer(el.dataset.id);
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+  });
+}
+
+function openDrawer(id) {
+  const w = WORLDS.find((x) => x.id === id);
+  if (!w) return;
+  currentWorld = w;
+  drawerCode.textContent = `${w.id} · ${w.catLabel} · ${w.dark ? 'DARK WORLD' : 'LIGHT WORLD'}`;
+  drawerTitle.textContent = `${w.name} — ${w.zh}`;
+
+  const colors = [
+    ["画布", w.canvas],
+    ["表面", w.surface],
+    ["主墨", w.ink],
+    ["次墨", w.muted],
+    ["强调", w.accent]
+  ];
+
+  drawerContent.innerHTML = `
+    <div class="drawer-preview">${renderPlate(w, true)}</div>
+    <div class="spec-block">
+      <h3>适用领域</h3>
+      <p>${w.domain}</p>
+    </div>
+    <div class="spec-block">
+      <h3>精确色板（点击复制 HEX）</h3>
+      <div class="palette-list">
+        ${colors.map(([label, hex]) => `
+          <button type="button" class="palette-chip" data-hex="${hex}">
+            <span class="palette-dot" style="background:${hex}"></span>
+            <span>${label} ${hex}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+    <div class="spec-block">
+      <h3>字体与排印</h3>
+      <p>${w.typo}</p>
+    </div>
+    <div class="spec-block">
+      <h3>前景深度遮挡层</h3>
+      <p>${w.fg}</p>
+    </div>
+    <div class="spec-block">
+      <h3>BoringUI 嵌景校准</h3>
+      <p>${w.bui}</p>
+    </div>
+    <div class="spec-block">
+      <h3>禁用禁忌</h3>
+      <p>${w.avoid}</p>
+    </div>
+    <div class="spec-block">
+      <h3>可直接复制的派生提示词</h3>
+      <div class="prompt-box">${buildPrompt(w)}</div>
+    </div>
+  `;
+
+  drawerContent.querySelectorAll(".palette-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const hex = btn.dataset.hex;
+      navigator.clipboard?.writeText(hex).catch(() => {});
+      const orig = btn.innerHTML;
+      btn.querySelector("span:last-child").textContent = `已复制 ${hex}`;
+      setTimeout(() => { btn.innerHTML = orig; }, 1100);
+    });
+  });
+
+  if (w.liveHref) {
+    liveDemoBtn.href = w.liveHref;
+    liveDemoBtn.style.display = "inline-flex";
+  } else {
+    liveDemoBtn.style.display = "none";
+  }
+  copyPromptBtn.textContent = "复制派生提示词";
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+  backdrop.classList.add("open");
+}
+
+function closeDrawer() {
+  drawer.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
+  backdrop.classList.remove("open");
+}
+
+tabs.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    tabs.forEach((b) => b.setAttribute("aria-selected", "false"));
+    btn.setAttribute("aria-selected", "true");
+    activeCat = btn.dataset.cat;
+    renderGrid();
+  });
+});
+
+searchInput.addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderGrid();
+});
+
+drawerClose.addEventListener("click", closeDrawer);
+backdrop.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+copyPromptBtn.addEventListener("click", () => {
+  if (!currentWorld) return;
+  navigator.clipboard?.writeText(buildPrompt(currentWorld)).catch(() => {});
+  copyPromptBtn.textContent = "已复制派生提示词 ✓";
+  setTimeout(() => { copyPromptBtn.textContent = "复制派生提示词"; }, 1400);
+});
+
+renderGrid();
+</script>
+</body>
+</html>

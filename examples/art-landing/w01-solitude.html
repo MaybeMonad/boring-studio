@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NORDVAULT · 机构级跨境清算基础设施（W01 Solitude · Boring Studio）</title>
+<style>
+  :root {
+    --canvas: #0d1114;
+    --surface-1: #141a1f;
+    --surface-2: #1c242b;
+    --surface-3: #242f38;
+    --ink: #eef2f5;
+    --muted: #93a3b0;
+    --accent: #a8c7d8;
+    --accent-ink: #0d1114;
+    --warn: #e0a96d;
+    --hairline: rgba(238, 242, 245, 0.10);
+    --hairline-strong: rgba(238, 242, 245, 0.18);
+    --radius-control: 20px;
+    --radius-card: 24px;
+    --radius-nested: 16px;
+    --font-serif: "Cormorant Garamond", "Instrument Serif", "Songti SC", "Noto Serif SC", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* Subtle basalt grain across whole page */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.045;
+    z-index: 90;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 36px; }
+
+  /* Nav */
+  nav.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    background: rgba(13, 17, 20, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-inner {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+  }
+  .logo-bar {
+    width: 18px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .pill-btn {
+    height: 34px;
+    padding: 0 16px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--hairline-strong);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 110ms ease, border-color 110ms ease;
+  }
+  .pill-btn:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(238,242,245,0.3); }
+  .pill-btn.solid {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+  .pill-btn.solid:hover { background: #bdd7e6; }
+
+  /* HERO with 3-layer foreground occlusion */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    border-bottom: 1px solid var(--hairline);
+  }
+  /* Layer 1: Basalt & Glacier Sky Art Plate */
+  .plate-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  /* Layer 2: Editorial Monumental Typography */
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 112px 0 42px;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .hero-eyebrow::after {
+    content: "";
+    height: 1px;
+    width: 64px;
+    background: rgba(168, 199, 216, 0.35);
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(34px, 6.2vw, 88px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  /* Layer 3: Transparent Polar Mist Foreground Occlusion */
+  .plate-fg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 46%;
+    z-index: 3;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  /* Layer 4: Unobstructed Interactive Bottom Rail */
+  .hero-rail {
+    position: relative;
+    z-index: 4;
+    border-top: 1px solid var(--hairline);
+    background: linear-gradient(180deg, rgba(13,17,20,0.45), rgba(13,17,20,0.92));
+    padding: 24px 0 32px;
+  }
+  .hero-rail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) auto;
+    gap: 28px;
+    align-items: center;
+  }
+  .hero-desc {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Open Grid Pillars (No Boxy Card Clutter) */
+  .section {
+    padding: 88px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .sec-head {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+    margin-bottom: 48px;
+    align-items: baseline;
+  }
+  .sec-idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .sec-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(30px, 3.4vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--hairline);
+  }
+  .pillar {
+    padding: 28px 28px 28px 0;
+    border-right: 1px solid var(--hairline);
+  }
+  .pillar:last-child { border-right: 0; padding-right: 0; }
+  .pillar:not(:first-child) { padding-left: 28px; }
+  .pillar-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .pillar h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .pillar p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  /* Embedded Real BoringUI Product Slice */
+  .bui-frame {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+  .bui-toolbar {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.015);
+  }
+  .bui-tabs {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--canvas);
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+  }
+  .bui-tab {
+    height: 28px;
+    padding: 0 14px;
+    border-radius: var(--radius-control);
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 100ms ease, color 100ms ease;
+  }
+  .bui-tab[aria-selected="true"] {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .bui-meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bui-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.85fr);
+  }
+  .ledger-wrap { overflow-x: auto; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.ledger th {
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+  table.ledger th.num, table.ledger td.num { text-align: right; }
+  table.ledger td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+  table.ledger tbody tr {
+    cursor: pointer;
+    transition: background 90ms ease;
+  }
+  table.ledger tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+  table.ledger tbody tr.selected {
+    background: rgba(168, 199, 216, 0.09);
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--muted);
+  }
+  .status-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--muted); }
+  .status-badge.attention {
+    background: rgba(224, 169, 109, 0.14);
+    color: var(--warn);
+  }
+  .status-badge.attention .status-dot { background: var(--warn); }
+  .status-badge.settled {
+    background: rgba(168, 199, 216, 0.14);
+    color: var(--accent);
+  }
+  .status-badge.settled .status-dot { background: var(--accent); }
+
+  /* Inspector Drawer Pane */
+  .inspector {
+    border-left: 1px solid var(--hairline);
+    padding: 20px 22px;
+    background: rgba(13, 17, 20, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .inspector-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .inspector-id {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .inspector-amount {
+    font-size: 28px;
+    font-family: var(--font-serif);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .kv-list {
+    display: grid;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
+    font-size: 12px;
+  }
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .kv span { color: var(--muted); }
+  .kv strong { font-weight: 500; font-family: var(--font-mono); text-align: right; }
+  .inspector-note {
+    padding: 12px 14px;
+    border-radius: var(--radius-nested);
+    background: var(--surface-2);
+    border: 1px solid var(--hairline);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .inspector-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Closing Footer in Same Visual World */
+  footer.closing {
+    padding: 72px 0 48px;
+  }
+  .closing-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .closing-wordmark {
+    font-family: var(--font-serif);
+    font-size: clamp(36px, 5vw, 64px);
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+  .closing-bottom {
+    padding-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+  .closing-bottom a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 920px) {
+    .wrap { padding: 0 20px; }
+    .hero-rail-grid, .sec-head, .pillars, .bui-body { grid-template-columns: 1fr; }
+    .pillar { border-right: 0; border-bottom: 1px solid var(--hairline); padding: 24px 0 !important; }
+    .pillar:last-child { border-bottom: 0; }
+    .inspector { border-left: 0; border-top: 1px solid var(--hairline); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plate-fg { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="./gallery.html"><span class="logo-bar"></span>NORDVAULT</a>
+      <div class="nav-right">
+        <a class="pill-btn" href="./gallery.html">← 图鉴</a>
+        <a class="pill-btn solid" href="#ledger">实时账本</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <!-- Layer 1: Basalt Columns & Polar Horizon -->
+    <div class="plate-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1A2630"/>
+            <stop offset="52%" stop-color="#10171D"/>
+            <stop offset="100%" stop-color="#0D1114"/>
+          </linearGradient>
+          <radialGradient id="glacierLight" cx="76%" cy="28%" r="52%">
+            <stop offset="0%" stop-color="#A8C7D8" stop-opacity="0.30"/>
+            <stop offset="55%" stop-color="#537286" stop-opacity="0.09"/>
+            <stop offset="100%" stop-color="#0D1114" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="basalt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E2831"/>
+            <stop offset="100%" stop-color="#0B0F12"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#sky)"/>
+        <rect width="1440" height="900" fill="url(#glacierLight)"/>
+        <!-- Basalt geological vertical strata -->
+        <g opacity="0.58">
+          <polygon points="880,140 940,120 940,900 880,900" fill="url(#basalt)"/>
+          <polygon points="942,175 1018,148 1018,900 942,900" fill="#141C23"/>
+          <polygon points="1020,95 1104,70 1104,900 1020,900" fill="url(#basalt)"/>
+          <polygon points="1106,162 1192,132 1192,900 1106,900" fill="#172028"/>
+          <polygon points="1194,118 1295,88 1295,900 1194,900" fill="#11181E"/>
+          <polygon points="1297,188 1440,152 1440,900 1297,900" fill="#0E1419"/>
+        </g>
+        <!-- Polar latitude hairlines -->
+        <line x1="0" y1="530" x2="1440" y2="530" stroke="#EEF2F5" stroke-opacity="0.12" stroke-dasharray="2 8"/>
+        <line x1="940" y1="0" x2="940" y2="900" stroke="#A8C7D8" stroke-opacity="0.09"/>
+      </svg>
+    </div>
+
+    <!-- Layer 2: Monumental Editorial Copy -->
+    <div class="wrap hero-copy">
+      <div class="hero-eyebrow">W01 · SOLITUDE · 64.1466° N 21.9426° W</div>
+      <h1>把跨境机构清算，<br/>交回静默秩序</h1>
+    </div>
+
+    <!-- Layer 3: Foreground Polar Mist Occlusion (scroll parallax) -->
+    <div class="plate-fg" id="polarMist" aria-hidden="true">
+      <svg viewBox="0 0 1440 420" preserveAspectRatio="none" width="100%" height="100%">
+        <defs>
+          <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#A8C7D8" stop-opacity="0"/>
+            <stop offset="45%" stop-color="#A8C7D8" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#0D1114" stop-opacity="0.92"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 165 Q280 95 620 148 T1220 115 T1440 145 L1440 420 L0 420 Z" fill="url(#mist)"/>
+      </svg>
+    </div>
+
+    <!-- Layer 4: Unobstructed Bottom Rail -->
+    <div class="hero-rail">
+      <div class="wrap hero-rail-grid">
+        <p class="hero-desc">
+          面向多币种资金池的确定性清算引擎。在欧洲、北美与亚太 14 条直连通道间自动对账，仅在真正需要人工介入的异常批次亮起信号。
+        </p>
+        <div class="hero-cta-row">
+          <a class="pill-btn solid" href="#ledger">查看清算工作台</a>
+          <a class="pill-btn" href="#architecture">通道规格</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Open Editorial Pillars (Zero Card Noise) -->
+  <section class="section" id="architecture">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-idx">01 / ARCHITECTURE</div>
+        <h2 class="sec-title">平静运转的资金底座，只在异常时刻打扰你</h2>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-num">FIG. 01</div>
+          <h3>确定性双录账本</h3>
+          <p>每一笔多币种划转在落库前完成不可变幂等校验，拒绝跨行回执延迟造成的重复记账与幽灵余额。</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">FIG. 02</div>
+          <h3>静默通道与异常聚焦</h3>
+          <p>98% 的常规批次自动闭环不弹窗；唯有触发对手行超时、汇差越界或 AML 复核的条目自动浮出待审队列。</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">FIG. 03</div>
+          <h3>审计级回溯快照</h3>
+          <p>任意时间点一键导出可核验的 SWIFT / SEPA 报文哈希与人工放行签章，满足机构级季度合规审计。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Real Interactive BoringUI Product Slice -->
+  <section class="section" id="ledger">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-idx">02 / LIVE WORKSPACE</div>
+        <h2 class="sec-title">真实可操作的 BoringUI 清算账本切片</h2>
+      </div>
+
+      <div class="bui-frame">
+        <div class="bui-toolbar">
+          <div class="bui-tabs" role="tablist" id="ledgerTabs">
+            <button class="bui-tab" role="tab" aria-selected="true" data-filter="all">全部批次 (5)</button>
+            <button class="bui-tab" role="tab" aria-selected="false" data-filter="attention">待人工介入 (2)</button>
+            <button class="bui-tab" role="tab" aria-selected="false" data-filter="settled">已自动清算 (3)</button>
+          </div>
+          <div class="bui-meta" id="ledgerSummary">今日清算总量 · EUR 9,642,800 · 2 笔待复核</div>
+        </div>
+
+        <div class="bui-body">
+          <div class="ledger-wrap">
+            <table class="ledger">
+              <thead>
+                <tr>
+                  <th>批次号</th>
+                  <th>清算通道</th>
+                  <th class="num">金额</th>
+                  <th>状态</th>
+                  <th class="num">延迟</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerRows"></tbody>
+            </table>
+          </div>
+
+          <div class="inspector" id="inspectorPane"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="closing">
+    <div class="wrap">
+      <div class="closing-top">
+        <div class="closing-wordmark">NORDVAULT</div>
+        <a class="pill-btn solid" href="./gallery.html">浏览其余 19 套视觉世界 →</a>
+      </div>
+      <div class="closing-bottom">
+        <span>WORLD W01 · SOLITUDE · BORING STUDIO ART LANDING SAMPLE</span>
+        <span>MIT OPEN SOURCE · <a href="./w11-risograph.html">下一套：W11 Risograph →</a></span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+const BATCHES = [
+  {
+    id: "NV-2026-8841", corridor: "SEPA Instant · FRA → AMS", amount: "€ 2,480,000.00",
+    status: "attention", statusLabel: "汇差越界", latency: "1.4 s",
+    counterparty: "Helvetia Custody AG", rail: "TARGET2 / EUR",
+    note: "执行汇差达到 +14.2 bps（超过预设 10 bps 阈值），通道已自动暂停放行，等待资金主管复核后二次签名。"
+  },
+  {
+    id: "NV-2026-8840", corridor: "FedNow · NYC → TOR", amount: "$ 1,920,500.00",
+    status: "settled", statusLabel: "已清算", latency: "0.38 s",
+    counterparty: "Northbridge Clearing Corp.", rail: "FEDNOW / USD",
+    note: "双边回执已核对一致，SHA-256 账本凭证归档完成，无需人工操作。"
+  },
+  {
+    id: "NV-2026-8839", corridor: "FPS · LON → ZUR", amount: "£ 845,200.00",
+    status: "attention", statusLabel: "对手行超时", latency: "18.2 s",
+    counterparty: "Thames Institutional Bank", rail: "CHAPS / GBP",
+    note: "对手行网关 15 秒未返回 ACK，幂等锁已冻结该批次防止重发。可点击下方切换备用清算通道。"
+  },
+  {
+    id: "NV-2026-8838", corridor: "FAST · SIN → HKG", amount: "S$ 3,110,000.00",
+    status: "settled", statusLabel: "已清算", latency: "0.52 s",
+    counterparty: "Straits Treasury Ltd.", rail: "FAST / SGD",
+    note: "正常自动清算完成，费用 0.8 bps，已同步至主总账。"
+  },
+  {
+    id: "NV-2026-8837", corridor: "SEPA · STO → REK", amount: "€ 1,287,100.00",
+    status: "settled", statusLabel: "已清算", latency: "0.41 s",
+    counterparty: "Reykjavik Energy Treasury", rail: "SEPA / EUR",
+    note: "北欧直连通道完成对账，零偏差。"
+  }
+];
+
+let filter = "all";
+let selectedId = BATCHES[0].id;
+
+const rowsEl = document.getElementById("ledgerRows");
+const inspectorEl = document.getElementById("inspectorPane");
+const summaryEl = document.getElementById("ledgerSummary");
+
+function renderLedger() {
+  const visible = BATCHES.filter((b) => filter === "all" || b.status === filter);
+  if (!visible.some((b) => b.id === selectedId) && visible.length) selectedId = visible[0].id;
+
+  const pendingCount = BATCHES.filter((b) => b.status === "attention").length;
+  summaryEl.textContent = `今日清算总量 · EUR 9,642,800 · ${pendingCount} 笔待复核`;
+
+  rowsEl.innerHTML = visible.map((b) => `
+    <tr class="${b.id === selectedId ? 'selected' : ''}" data-id="${b.id}">
+      <td style="font-family:var(--font-mono);">${b.id}</td>
+      <td>${b.corridor}</td>
+      <td class="num" style="font-family:var(--font-mono);">${b.amount}</td>
+      <td>
+        <span class="status-badge ${b.status}">
+          <span class="status-dot"></span>${b.statusLabel}
+        </span>
+      </td>
+      <td class="num" style="color:var(--muted);font-family:var(--font-mono);">${b.latency}</td>
+    </tr>
+  `).join("");
+
+  rowsEl.querySelectorAll("tr").forEach((tr) => {
+    tr.addEventListener("click", () => {
+      selectedId = tr.dataset.id;
+      renderLedger();
+    });
+  });
+
+  const item = BATCHES.find((b) => b.id === selectedId);
+  if (!item) return;
+
+  inspectorEl.innerHTML = `
+    <div class="inspector-head">
+      <span class="inspector-id">${item.id}</span>
+      <span class="status-badge ${item.status}"><span class="status-dot"></span>${item.statusLabel}</span>
+    </div>
+    <div class="inspector-amount">${item.amount}</div>
+    <div class="kv-list">
+      <div class="kv"><span>对手机构</span><strong>${item.counterparty}</strong></div>
+      <div class="kv"><span>清算轨</span><strong>${item.rail}</strong></div>
+      <div class="kv"><span>通道</span><strong>${item.corridor}</strong></div>
+      <div class="kv"><span>确认延迟</span><strong>${item.latency}</strong></div>
+    </div>
+    <div class="inspector-note">${item.note}</div>
+    <div class="inspector-actions">
+      ${item.status === "attention"
+        ? `<button class="pill-btn solid" id="approveBtn" type="button">批准并放行清算</button>`
+        : `<button class="pill-btn" type="button" disabled style="opacity:0.5;cursor:default;">已归档凭证</button>`}
+    </div>
+  `;
+
+  const approveBtn = document.getElementById("approveBtn");
+  if (approveBtn) {
+    approveBtn.addEventListener("click", () => {
+      item.status = "settled";
+      item.statusLabel = "人工已放行";
+      item.latency = "0.44 s";
+      item.note = "已由当前操作员二次签名放行，幂等锁释放并完成清算归档。";
+      renderLedger();
+    });
+  }
+}
+
+document.querySelectorAll("#ledgerTabs .bui-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll("#ledgerTabs .bui-tab").forEach((t) => t.setAttribute("aria-selected", "false"));
+    tab.setAttribute("aria-selected", "true");
+    filter = tab.dataset.filter;
+    renderLedger();
+  });
+});
+
+// Subtle scroll parallax on polar mist foreground layer
+const mist = document.getElementById("polarMist");
+window.addEventListener("scroll", () => {
+  const y = Math.min(window.scrollY, 600);
+  mist.style.transform = `translate3d(0, ${-(y * 0.08).toFixed(1)}px, 0)`;
+  mist.style.opacity = String(Math.max(0.28, 1 - y / 750));
+}, { passive: true });
+
+renderLedger();
+</script>
+</body>
+</html>

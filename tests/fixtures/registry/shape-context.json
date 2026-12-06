@@ -1,0 +1,8 @@
+{
+  "name": "shape-context",
+  "registryDependencies": ["button", "badge", "badge"],
+  "files": [
+    { "path": "lib/shape-context.ts", "content": "export const shape = 'pill';\n" },
+    { "path": "hooks/use-toggle.ts", "content": "export const useToggle = () => true;\n" }
+  ]
+}

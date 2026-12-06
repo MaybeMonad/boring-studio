@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boring Studio smoke fixture</title>
+  <style>
+    #overflow { width: 1700px; }
+    #tiny { font-size: 9px; color: #bbb; background: white; }
+    #small { font-size: 12px; }
+    #invisible { opacity: 0; width: 150px; height: 80px; }
+  </style>
+</head>
+<body>
+  <main id="overflow">
+    <p id="tiny">Too small and too pale</p>
+    <button id="ready" type="button">Enable field</button>
+    <label>Test field <input id="small" disabled></label>
+    <img id="broken" src="missing.png" alt="Broken fixture image">
+    <div id="invisible">Invisible panel</div>
+  </main>
+  <script>
+    const field = document.querySelector('#small');
+    document.querySelector('#ready').onclick = () => { field.disabled = false; };
+    field.addEventListener('input', () => { console.error('field received ' + field.value); });
+    setTimeout(() => { throw new Error('intentional smoke error'); }, 0);
+  </script>
+</body>
+</html>

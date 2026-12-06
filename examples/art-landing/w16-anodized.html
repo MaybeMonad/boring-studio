@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LOCALCRAFT · 阳极氧化钛本地 AI 仪器站（W16 Anodized · Boring Studio）</title>
+<style>
+  :root {
+    --canvas: #161719;
+    --surface-1: #1e2023;
+    --surface-2: #272a2e;
+    --surface-3: #30343a;
+    --ink: #f2f3f5;
+    --muted: #90969e;
+    --accent: #ff6b2c;
+    --hairline: rgba(255, 255, 255, 0.09);
+    --hairline-strong: rgba(255, 255, 255, 0.16);
+    --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --radius-control: 20px;
+    --radius-card: 24px;
+    --radius-nested: 16px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* Fine bead-blasted titanium grain */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    z-index: 90;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(22, 23, 25, 0.84);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-inner {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+  }
+  .led {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(255, 107, 44, 0.7);
+  }
+  .pill-btn {
+    height: 34px;
+    padding: 0 16px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface-1);
+    box-shadow: var(--bevel);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill-btn:hover { background: var(--surface-2); }
+  .pill-btn.orange {
+    background: var(--accent);
+    color: #161719;
+    border-color: var(--accent);
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  /* HERO: Asymmetric CNC Chassis Split + Foreground Machined Bevel */
+  .hero {
+    position: relative;
+    padding: 72px 0 64px;
+    border-bottom: 1px solid var(--hairline);
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: 44px;
+    align-items: center;
+  }
+  .etch {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(34px, 5.4vw, 72px);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  .hero p {
+    margin: 22px 0 28px;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 48ch;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* Machined Aluminum Chassis Art Plate */
+  .chassis-plate {
+    position: relative;
+    border-radius: var(--radius-card);
+    background: linear-gradient(145deg, #272a2f, #181a1d);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: var(--bevel), 0 24px 60px rgba(0, 0, 0, 0.55);
+    padding: 24px;
+    overflow: hidden;
+  }
+  .chassis-sheen {
+    position: absolute;
+    inset: -30% -10%;
+    background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,0.06) 49%, transparent 60%);
+    pointer-events: none;
+    will-change: transform;
+  }
+  .dial-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+    font-variant-numeric: tabular-nums;
+  }
+  .metric-box {
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-nested);
+    padding: 14px 16px;
+  }
+  .metric-box span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .metric-box strong {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  /* Embedded BoringUI Hardware & Daemon Console */
+  .section {
+    padding: 72px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .sec-head h2 {
+    margin: 6px 0 0;
+    font-size: clamp(26px, 3.2vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .bui-console {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: var(--bevel);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .console-bar {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .mode-group {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+  }
+  .mode-btn {
+    height: 28px;
+    padding: 0 14px;
+    border-radius: var(--radius-control);
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .mode-btn[aria-selected="true"] {
+    background: var(--surface-2);
+    color: var(--ink);
+    box-shadow: var(--bevel);
+  }
+  .daemon-rows { display: grid; }
+  .daemon-row {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) 140px 110px auto;
+    gap: 16px;
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .daemon-row:last-child { border-bottom: 0; }
+  .daemon-name { font-weight: 600; font-size: 14px; }
+  .daemon-sub { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* BoringUI Pill Switch */
+  .bui-switch {
+    width: 42px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--canvas);
+    padding: 2px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: background 110ms ease;
+  }
+  .bui-switch[aria-checked="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .bui-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: #fff;
+    transition: transform 110ms ease;
+  }
+  .bui-switch[aria-checked="true"] .bui-thumb { transform: translateX(18px); }
+
+  footer.closing {
+    padding: 48px 0 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer.closing a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 880px) {
+    .wrap { padding: 0 18px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .daemon-row { grid-template-columns: 1fr auto; }
+    .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./gallery.html"><span class="led" aria-hidden="true"></span>LOCALCRAFT</a>
+      <div style="display:flex;gap:8px;">
+        <a class="pill-btn" href="./gallery.html">← 图鉴</a>
+        <a class="pill-btn orange" href="#console">仪器台</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="etch">W16 · ANODIZED · GRADE-5 TITANIUM · LOCAL RUNTIME</div>
+        <h1>为本地 Agent<br/>打造的精密仪器台</h1>
+        <p>
+          全金属阳极氧化秩序感与零延迟本地推理守护进程。没有花哨仪表盘，只有 1px 倒角边界、可开关的守护模块和精确到毫秒的硬件读数。
+        </p>
+        <div class="cta-row">
+          <a class="pill-btn orange" href="#console">调节运行档位</a>
+          <a class="pill-btn" href="./w17-fluted.html">看 W17 长虹玻璃 →</a>
+        </div>
+      </div>
+
+      <div class="chassis-plate">
+        <div class="chassis-sheen" id="metalSheen" aria-hidden="true"></div>
+        <div class="dial-row">
+          <span>CHASSIS · LC-01</span>
+          <span id="chassisMode">MODE: BALANCED</span>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-box"><span>TOKEN / SEC</span><strong id="mTps">118.4</strong></div>
+          <div class="metric-box"><span>UNIFIED MEM</span><strong id="mMem">24.6 GB</strong></div>
+          <div class="metric-box"><span>DIE TEMP</span><strong id="mTemp">52 °C</strong></div>
+          <div class="metric-box"><span>ACTIVE DAEMONS</span><strong id="mCount">3 / 4</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="console">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="etch" style="margin:0;">LIVE BORINGUI INSTRUMENT CONSOLE</div>
+          <h2>本地模型与守护进程开关台</h2>
+        </div>
+        <span style="font-family:var(--font-mono);font-size:12px;color:var(--muted);">切换档位或拨动开关，上方硬件读数同步更新</span>
+      </div>
+
+      <div class="bui-console">
+        <div class="console-bar">
+          <div class="mode-group" role="tablist" id="powerModes">
+            <button class="mode-btn" role="tab" aria-selected="false" data-mode="quiet">静音 25W</button>
+            <button class="mode-btn" role="tab" aria-selected="true" data-mode="balanced">均衡 45W</button>
+            <button class="mode-btn" role="tab" aria-selected="false" data-mode="studio">满载 75W</button>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--muted);" id="socketInfo">UNIX SOCKET · 0.4 ms</span>
+        </div>
+
+        <div class="daemon-rows" id="daemonList"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap closing">
+    <div><strong>LOCALCRAFT</strong> · WORLD W16 ANODIZED · BORING STUDIO</div>
+    <div><a href="./gallery.html">← 20 套图鉴</a> &nbsp;·&nbsp; <a href="./w17-fluted.html">W17 Fluted →</a></div>
+  </footer>
+
+<script>
+const MODES = {
+  quiet: { label: "QUIET 25W", tps: 74.2, temp: 41 },
+  balanced: { label: "BALANCED 45W", tps: 118.4, temp: 52 },
+  studio: { label: "STUDIO 75W", tps: 168.9, temp: 67 }
+};
+
+const DAEMONS = [
+  { id: "gateway", name: "Magpie 本地网关路由", sub: "127.0.0.1:3425 · 多模型故障转移", mem: 1.4, on: true },
+  { id: "coder", name: "Qwen-Coder 32B 常驻权重", sub: "MLX 4-bit · 上下文 64K", mem: 18.2, on: true },
+  { id: "cdp", name: "Headless Chrome 视觉巡检池", sub: "独立临时 Profile · 零钥匙串弹窗", mem: 5.0, on: true },
+  { id: "whisper", name: "离线 Whisper 实时转写", sub: "Large-v3-Turbo · 按需唤醒", mem: 3.1, on: false }
+];
+
+let power = "balanced";
+
+function render() {
+  const m = MODES[power];
+  const active = DAEMONS.filter((d) => d.on);
+  const totalMem = active.reduce((s, d) => s + d.mem, 0);
+  document.getElementById("chassisMode").textContent = `MODE: ${m.label}`;
+  document.getElementById("mTps").textContent = active.some((d) => d.id === "coder") ? m.tps.toFixed(1) : "0.0";
+  document.getElementById("mMem").textContent = `${totalMem.toFixed(1)} GB`;
+  document.getElementById("mTemp").textContent = `${m.temp + active.length * 2} °C`;
+  document.getElementById("mCount").textContent = `${active.length} / ${DAEMONS.length}`;
+
+  const list = document.getElementById("daemonList");
+  list.innerHTML = DAEMONS.map((d) => `
+    <div class="daemon-row">
+      <div>
+        <div class="daemon-name">${d.name}</div>
+        <div class="daemon-sub">${d.sub}</div>
+      </div>
+      <div class="hide-sm" style="font-family:var(--font-mono);font-size:12px;color:var(--muted);">${d.mem.toFixed(1)} GB</div>
+      <div class="hide-sm" style="font-family:var(--font-mono);font-size:11px;color:${d.on ? 'var(--accent)' : 'var(--muted)'};">${d.on ? 'RUNNING' : 'STANDBY'}</div>
+      <div style="text-align:right;">
+        <button class="bui-switch" role="switch" aria-checked="${d.on}" aria-label="切换 ${d.name}" data-id="${d.id}">
+          <span class="bui-thumb"></span>
+        </button>
+      </div>
+    </div>
+  `).join("");
+
+  list.querySelectorAll(".bui-switch").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = DAEMONS.find((x) => x.id === btn.dataset.id);
+      if (target) { target.on = !target.on; render(); }
+    });
+  });
+}
+
+document.querySelectorAll("#powerModes .mode-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#powerModes .mode-btn").forEach((b) => b.setAttribute("aria-selected", "false"));
+    btn.setAttribute("aria-selected", "true");
+    power = btn.dataset.mode;
+    render();
+  });
+});
+
+const sheen = document.getElementById("metalSheen");
+window.addEventListener("scroll", () => {
+  const y = Math.min(window.scrollY, 450);
+  sheen.style.transform = `translate3d(${(y * 0.14).toFixed(1)}px, 0, 0)`;
+}, { passive: true });
+
+render();
+</script>
+</body>
+</html>
